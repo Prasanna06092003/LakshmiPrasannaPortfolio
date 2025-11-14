@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lakshmi Prasanna — Portfolio</title>
+
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-1: #eaf2ff;
+        --bg-2: #f3f7ff;
+        --card: rgba(255, 255, 255, 0.92);
+        --glass-border: rgba(255, 255, 255, 0.6);
+        --muted: #6b7280;
+        --accent-1: #2b7cff;
+        --accent-2: #0a58ff;
+        --accent-grad: linear-gradient(90deg, #2b7cff, #0a58ff);
+        --shadow: 0 14px 30px rgba(10, 40, 110, 0.06);
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+        background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+        color: #07123a;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        scroll-behavior: smooth;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* NAV */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem 1.1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        backdrop-filter: blur(8px);
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.65),
+          rgba(255, 255, 255, 0.45)
+        );
+        border-bottom: 1px solid rgba(10, 40, 110, 0.06);
+        border-radius: 0 0 12px 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+      }
+
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 700;
+        background: var(--accent-grad);
+        box-shadow: var(--shadow);
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        padding: 0.45rem 0.6rem;
+        border-radius: 8px;
+        font-weight: 600;
+        color: #07204a;
+      }
+
+      .nav-links a:hover {
+        background: rgba(10, 88, 255, 0.06);
+        color: var(--accent-2);
+      }
+
+      .nav-cta {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+      }
+
+      .btn {
+        padding: 0.55rem 0.9rem;
+        border-radius: 10px;
+        background: var(--accent-grad);
+        color: #fff;
+        border: 0;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(10, 88, 255, 0.12);
+      }
+
+      .btn-ghost {
+        padding: 0.45rem 0.75rem;
+        border-radius: 8px;
+        border: 1px solid rgba(10, 88, 255, 0.12);
+        color: var(--accent-2);
+        background: transparent;
+        font-weight: 600;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 1.6rem auto;
+        padding: 1rem;
+      }
+
+      /* HERO */
+      .hero {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 1.25rem;
+        align-items: center;
+        margin-bottom: 1.4rem;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 1rem;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--glass-border);
+        transition: transform 0.28s ease, box-shadow 0.28s;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 40px rgba(10, 40, 110, 0.08);
+      }
+
+      .profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.7rem;
+        text-align: center;
+      }
+
+      .profile img {
+        width: 160px;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 5px solid white;
+        box-shadow: 0 18px 40px rgba(10, 40, 110, 0.08);
+      }
+
+      .profile h3 {
+        margin: 0.25rem 0 0 0;
+      }
+
+      .profile p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .intro h2 {
+        margin: 0 0 0.4rem 0;
+      }
+
+      .intro p {
+        color: var(--muted);
+        margin: 0 0 0.8rem 0;
+      }
+
+      .pill {
+        padding: 0.28rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(10, 88, 255, 0.08);
+        color: var(--accent-2);
+        font-weight: 600;
+        font-size: 0.85rem;
+      }
+
+      /* SECTIONS */
+      .section {
+        margin: 1.6rem 0;
+      }
+
+      .section .title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.8rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      /* SKILL BARS */
+      .skill {
+        background: linear-gradient(180deg, #fff, #fbfdff);
+        padding: 0.85rem;
+        border-radius: 10px;
+      }
+
+      .skill-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        margin: 0.5rem 0;
+      }
+
+      .skill-name {
+        font-weight: 600;
+        color: #06306a;
+      }
+
+      .bar-wrap {
+        flex: 1;
+        margin-left: 0.8rem;
+        height: 10px;
+        background: linear-gradient(90deg, #e9f0ff, #f7fbff);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .bar {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #2b7cff, #0a58ff);
+        border-radius: 999px;
+        transition: width 1s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+
+      /* PROJECTS */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+      }
+
+      .project {
+        padding: 1rem;
+        border-radius: 12px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.95),
+          rgba(250, 252, 255, 0.85)
+        );
+        border: 1px solid rgba(10, 88, 255, 0.06);
+      }
+
+      .project h3 {
+        margin: 0.2rem 0 0.6rem 0;
+        color: #06306a;
+      }
+
+      .project p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      /* CONTACT */
+      .contact-card {
+        padding: 1rem;
+        border-radius: 12px;
+        display: flex;
+        gap: 1rem;
+        flex-direction: column;
+      }
+
+      input,
+      textarea {
+        padding: 0.8rem;
+        border-radius: 10px;
+        border: 1px solid rgba(7, 32, 74, 0.06);
+        background: transparent;
+        font-size: 1rem;
+      }
+
+      .row {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .row .col {
+        flex: 1;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        margin: 2.2rem 0;
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 0;
+        }
+
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .profile img {
+          width: 140px;
+          height: 140px;
+        }
+      }
+
+      /* subtle reveals */
+      .fade {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .fade.show {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAV -->
+    <header class="nav" role="banner">
+      <div class="brand">
+        <div class="logo">LP</div>
+        <div>
+          <h1 style="font-size: 1rem; margin: 0">Lakshmi Prasanna</h1>
+          <div style="font-size: 0.86rem; color: var(--muted)">
+            Fresher • Java Full Stack
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a
+          class="btn"
+          href="mailto:lakshmiprasannagaddam06@gmail.com?subject=Opportunity%20for%20Lakshmi"
+          >Hire Me</a
+        >
+        <a class="btn-ghost" href="LakshmiPrasannaResume.pdf" download
+          >Resume</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO / ABOUT -->
+      <section class="hero" id="about">
+        <div class="card profile fade" id="profileCard">
+          <img
+            src="LakshmiPrasannaProfilePhoto.jpg"
+            alt="Lakshmi Prasanna photo"
+          />
+          <h3>Hi, I'm Lakshmi Prasanna</h3>
+          <p>Fresher • Java Full Stack Developer</p>
+          <div class="pill">Open to opportunities</div>
+        </div>
+
+        <div class="card intro fade" id="introCard">
+          <h2>About Me</h2>
+          <p style="color: var(--muted); margin-top: 0.6rem">
+            I am a motivated fresher skilled in
+            <strong
+              >Core Java, Spring Boot, Servlets & JSP, HTML/CSS, JavaScript,
+              React , SQL</strong
+            >. I build practical, user-friendly web applications and enjoy
+            learning by doing. Seeking my first role to contribute and grow.
+          </p>
+
+          <div
+            style="
+              display: flex;
+              gap: 0.6rem;
+              align-items: center;
+              margin-top: 0.9rem;
+              flex-wrap: wrap;
+            "
+          >
+            <a
+              class="btn"
+              href="mailto:lakshmiprasannagaddam06@gmail.com?subject=Opportunity%20for%20Lakshmi"
+              >Contact</a
+            >
+            <a
+              class="btn-ghost"
+              href="https://www.linkedin.com/in/lakshmiprasanna0609/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+            <div
+              style="margin-left: auto; color: var(--muted); font-size: 0.95rem"
+            >
+              Based in India
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="section fade">
+        <div class="card">
+          <div class="title">
+            <h2 style="margin: 0">Skills</h2>
+            <div style="color: var(--muted); font-size: 0.95rem">
+              Self-assessed proficiency
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 0.8rem">
+            <div class="skill">
+              <div class="skill-row">
+                <div class="skill-name">Core Java</div>
+                <div style="font-weight: 700; color: #06306a">85%</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" data-progress="85"></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name">Spring Boot</div>
+                <div style="font-weight: 700; color: #06306a">70%</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" data-progress="70"></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name">SQL / MySQL</div>
+                <div style="font-weight: 700; color: #06306a">78%</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" data-progress="78"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-row">
+                <div class="skill-name">HTML & CSS</div>
+                <div style="font-weight: 700; color: #06306a">88%</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" data-progress="95"></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name">JavaScript</div>
+                <div style="font-weight: 700; color: #06306a">70%</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" data-progress="92"></div>
+              </div>
+
+              <div class="skill-row">
+                <div class="skill-name">React</div>
+                <div style="font-weight: 700; color: #06306a">60%</div>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" data-progress="80"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section fade">
+        <div class="card">
+          <div class="title">
+            <h2 style="margin: 0">Projects</h2>
+            <div style="color: var(--muted); font-size: 0.95rem">
+              Selected projects — add GitHub links when ready
+            </div>
+          </div>
+
+          <div class="projects-grid" style="margin-top: 0.9rem">
+            <article class="project">
+              <h3>Employee Management System</h3>
+              <p>
+                Java + JSP + Servlets + MySQL. Role-based actions, CRUD
+                operations, login and responsive UI.
+              </p>
+            </article>
+
+            <article class="project">
+              <h3>Portfolio Website (This Site)</h3>
+              <p>
+                Responsive portfolio using HTML/CSS and lightweight JS for
+                animations; ideal to show recruiters.
+              </p>
+            </article>
+
+            <article class="project">
+              <h3>Student Result Analyzer</h3>
+              <p>
+                Java app storing marks, calculating grades, and generating
+                CSV/summary reports for analysis.
+              </p>
+            </article>
+
+            <article class="project">
+              <h3>Mini REST API (Spring Boot)</h3>
+              <p>
+                CRUD REST API for student data. Practiced controllers, DTOs, and
+                Postman tests.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section fade">
+        <div class="card contact-card">
+          <h2 style="margin: 0">Contact</h2>
+          <p style="color: var(--muted); margin: 0.4rem 0 0 0">
+            Click send — this opens your email app prefilled for quick messages.
+          </p>
+
+          <form
+            id="contactForm"
+            onsubmit="sendMail(event)"
+            style="
+              margin-top: 0.6rem;
+              display: flex;
+              flex-direction: column;
+              gap: 0.6rem;
+            "
+          >
+            <div class="row">
+              <div class="col">
+                <input id="name" placeholder="Your name" required />
+              </div>
+              <div class="col">
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="Your email"
+                  required
+                />
+              </div>
+            </div>
+
+            <textarea
+              id="message"
+              rows="5"
+              placeholder="Short message"
+              required
+            ></textarea>
+
+            <div style="display: flex; gap: 0.6rem; align-items: center">
+              <button class="btn" type="submit">Send Message</button>
+              <a class="btn-ghost" href="LakshmiPrasannaResume.pdf" download
+                >Download Resume</a
+              >
+              <a
+                style="margin-left: auto; color: var(--muted)"
+                href="https://www.linkedin.com/in/lakshmiprasanna0609/"
+                target="_blank"
+                rel="noopener"
+                >LinkedIn</a
+              >
+            </div>
+          </form>
+
+          <p style="margin: 0.6rem 0 0 0; color: var(--muted)">
+            Or email directly:
+            <strong>lakshmiprasannagaddam06@gmail.com</strong>
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        © 2025 Lakshmi Prasanna • Built with care • Good luck with applications!
+      </footer>
+    </main>
+
+    <!-- SCRIPTS -->
+    <script>
+      // reveal on intersection
+      const fades = document.querySelectorAll(".fade");
+      const io = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((ent) => {
+            if (ent.isIntersecting) {
+              ent.target.classList.add("show");
+              obs.unobserve(ent.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      fades.forEach((f) => io.observe(f));
+
+      // skill bars animation
+      const bars = document.querySelectorAll(".bar");
+      const barIO = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const b = e.target;
+              const to = b.getAttribute("data-progress") || 0;
+              b.style.width = to + "%";
+              obs.unobserve(b);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      bars.forEach((b) => barIO.observe(b));
+
+      // contact form opens default mail client
+      function sendMail(e) {
+        e.preventDefault();
+        const name = encodeURIComponent(
+          document.getElementById("name").value.trim()
+        );
+        const email = encodeURIComponent(
+          document.getElementById("email").value.trim()
+        );
+        const message = encodeURIComponent(
+          document.getElementById("message").value.trim()
+        );
+        const subject = encodeURIComponent(
+          "Opportunity for Lakshmi from " +
+            (decodeURIComponent(name) || "Someone")
+        );
+        const body = encodeURIComponent(
+          `Name: ${name}\nEmail: ${email}\n\n${message}`
+        );
+        window.location.href = `mailto:lakshmiprasannagaddam06@gmail.com?subject=${subject}&body=${body}`;
+      }
+    </script>
+  </body>
+</html>
